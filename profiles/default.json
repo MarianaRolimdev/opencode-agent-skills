@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "profiles": {
+    "default": {
+      "skills": ["grill-me", "handoff", "wait-what"],
+      "guidelines": ["guidelines/global.md", "guidelines/security.md"]
+    },
+    "dotnet": {
+      "extends": "default",
+      "skills": [],
+      "guidelines": ["guidelines/dotnet.md"]
+    },
+    "dynamics": {
+      "extends": "dotnet",
+      "skills": [],
+      "guidelines": ["guidelines/dynamics.md"]
+    }
+  }
+}

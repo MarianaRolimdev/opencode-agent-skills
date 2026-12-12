@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+opencode-skills.local.json
+profiles/project-profiles.json
+.state/
