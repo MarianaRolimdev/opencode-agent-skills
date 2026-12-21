@@ -1,5 +1,5 @@
 ---
-name: grid-deprecation-report
+name: grid-deprecations
 description: Prepare an English consulting report in chat about deprecated model-driven app grid controls using read-only findings.
 ---
 
