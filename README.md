@@ -1,52 +1,48 @@
-# OpenCode Agent Skills
+OpenCode Agent Skills
 
-Repositório pessoal para manter skills, guidelines e a integração OpenCode numa única fonte versionada. Edita os ficheiros aqui; as cópias instaladas são destinos geridos e não devem ser editadas manualmente.
+A personal repository for maintaining skills, guidelines, and OpenCode integration in a single version-controlled source. Edit files here; installed copies are managed destinations and should not be edited manually.
 
-## Requisitos
+Requirements
 
-- Node.js 24 ou superior
+- Node.js 24 or later
 - npm
-- OpenCode (necessário apenas para usar os destinos por omissão)
+- OpenCode, required only when using the default destinations
 
-## Começar
+Getting started
 
-```sh
-npm ci
-npm run ai-skills -- validate
-npm run ai-skills -- list
-npm run ai-skills -- status
-npm run ai-skills -- sync --dry-run
-```
+"npm ci"
+"npm run ai-skills -- validate"
+"npm run ai-skills -- list"
+"npm run ai-skills -- status"
+"npm run ai-skills -- sync --dry-run"
 
-O comando `sync` sem `--dry-run` escreve nos destinos OpenCode. Fecha sessões OpenCode antes da sincronização e volta a abri-las depois. A CLI nunca altera `opencode.json`; as guidelines são instaladas num ficheiro separado e a entrada `instructions` necessária é apresentada ao utilizador.
+Running "sync" without "--dry-run" writes to the OpenCode destinations. Close OpenCode sessions before synchronising and reopen them afterwards. The CLI never changes "opencode.json"; guidelines are installed in a separate file, and the required "instructions" entry is presented to the user.
 
-## Estrutura
+Structure
 
-- `skills/`: fonte canónica das skills.
-- `guidelines/`: regras seleccionáveis por perfil.
-- `profiles/`: definição versionada dos perfis.
-- `adapters/`: caminhos e integração específica do OpenCode.
-- `scripts/`: CLI e operações de sincronização.
-- `docs/`: arquitectura, compatibilidade e contributos.
+- "skills/": canonical source of the skills.
+- "guidelines/": rules selectable by profile.
+- "profiles/": version-controlled profile definitions.
+- "adapters/": OpenCode-specific paths and integration.
+- "scripts/": CLI and synchronisation operations.
+- "docs/": architecture, compatibility, and contribution documentation.
 
-As opções locais ignoradas pelo Git ficam em `opencode-skills.local.json`; os perfis de projecto autorizados ficam em `profiles/project-profiles.json`. Não coloques dados confidenciais nestes ficheiros versionados.
+Local options ignored by Git are stored in "opencode-skills.local.json"; authorised project profiles are stored in "profiles/project-profiles.json". Do not put confidential data in these version-controlled files.
 
-## Comandos
+Commands
 
-```sh
-npm run ai-skills -- validate
-npm run ai-skills -- list
-npm run ai-skills -- status [--json]
-npm run ai-skills -- sync [--dry-run] [--profile NAME] [--guidelines] [--mode copy|symlink]
-npm test
-```
+"npm run ai-skills -- validate"
+"npm run ai-skills -- list"
+"npm run ai-skills -- status [--json]"
+"npm run ai-skills -- sync [--dry-run] [--profile NAME] [--guidelines] [--mode copy|symlink]"
+"npm test"
 
-Opções comuns: `--home PATH` usa uma home temporária; `--config-dir PATH` define explicitamente a pasta de configuração OpenCode; `--repo PATH` define a raiz canónica. A instalação por omissão é global.
+Common options: "--home PATH" uses a temporary home directory; "--config-dir PATH" explicitly sets the OpenCode configuration directory; "--repo PATH" sets the canonical root. Installation is global by default.
 
-Estado desta versão: a CLI suporta validação, listagem, estado e sincronização global em modo de cópia, com `--dry-run`, detecção de colisões e alterações locais e manifesto fora do Git. A sincronização de projecto, `symlink`, `uninstall`, `rollback`, `recover`, gestão de policies e edição de `opencode.json` ainda não estão activos; operações não suportadas falham sem tentar contornar as protecções.
+Current version: the CLI supports validation, listing, status, and global synchronisation in copy mode, with "--dry-run", collision and local-change detection, and a manifest stored outside Git. Project synchronisation, "symlink", "uninstall", "rollback", "recover", policy management, and editing "opencode.json" are not yet active. Unsupported operations fail without attempting to bypass safeguards.
 
-## Estado
+State
 
-O estado e o manifesto são guardados fora do repositório, em `<home>/.opencode-skills/state/`. Uma pasta pré-existente sem entrada no manifesto é sempre uma colisão, mesmo que o conteúdo seja idêntico.
+The state and manifest are stored outside the repository in "<home>/.opencode-skills/state/". A pre-existing folder without a manifest entry is always treated as a collision, even if its contents are identical.
 
-Ver `docs/compatibility.md` para diferenças entre esta implementação e a documentação instalada do OpenCode.
+See "docs/compatibility.md" for differences between this implementation and the installed OpenCode documentation.
